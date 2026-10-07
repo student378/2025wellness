@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>천원의 밀박스 포스터 (2026.10)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900&display=block">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1420px; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    color: #3a1f12;
+    background: #fdf6e3;
+    overflow: hidden;
+    word-break: keep-all;
+  }
+  .poster {
+    position: relative; width: 1080px; height: 1420px; overflow: hidden;
+    background:
+      radial-gradient(ellipse 900px 520px at 50% 18%, #ffd65c 0%, #f9c443 45%, rgba(249,196,67,0) 75%),
+      linear-gradient(180deg, #f8bf3c 0%, #fbd77a 34%, #fdf1d2 52%, #fdf6e3 100%);
+  }
+  /* ---------- 상단 ---------- */
+  .sun { position: absolute; left: 38px; top: 28px; width: 210px; height: 210px; }
+  .tagline {
+    position: absolute; left: 0; right: 0; top: 52px; text-align: center;
+    font-family: 'Black Han Sans', sans-serif; font-size: 40px; color: #8e1b1b;
+    transform: rotate(-3deg); letter-spacing: 1px; padding-left: 120px;
+  }
+  .tagline b { color: #c0392b; font-weight: 400; }
+  .hero { position: absolute; left: 70px; top: 118px; width: 960px; height: 520px; }
+  .peek { position: absolute; filter: drop-shadow(0 6px 8px rgba(80,30,0,.25)); }
+  .box-back {
+    position: absolute; left: 48px; top: 64px; width: 860px; height: 420px;
+    background: #5e0f0f; border-radius: 34px; transform: rotate(-5deg);
+  }
+  .box {
+    position: absolute; left: 30px; top: 40px; width: 860px; height: 420px;
+    background: linear-gradient(160deg, #a52a22 0%, #8a1a17 55%, #741212 100%);
+    border-radius: 34px; transform: rotate(-5deg);
+    box-shadow: 0 20px 40px rgba(90,20,0,.35), inset 0 0 0 6px rgba(255,255,255,.08);
+  }
+  .t1 {
+    position: absolute; left: 70px; top: 26px;
+    font-family: 'Black Han Sans', sans-serif; font-size: 112px; line-height: 1;
+    color: #fff; transform: skewX(-8deg); letter-spacing: 2px;
+    text-shadow: 0 5px 0 #4d0b0b;
+  }
+  .ribbon {
+    position: absolute; left: -70px; top: 152px; width: 1010px; height: 118px;
+    background: linear-gradient(180deg, #ffe08a 0%, #f6c445 55%, #e9ab22 100%);
+    transform: rotate(4deg);
+    clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+    box-shadow: 0 8px 16px rgba(0,0,0,.25);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ribbon span {
+    font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 82px;
+    color: #5a1810; letter-spacing: -1px; line-height: 1;
+  }
+  .with {
+    position: absolute; right: 64px; top: 276px;
+    font-weight: 700; font-size: 28px; color: #fff; letter-spacing: -0.5px;
+  }
+  .t2 {
+    position: absolute; left: 70px; top: 312px;
+    font-family: 'Black Han Sans', sans-serif; font-size: 100px; line-height: 1;
+    color: #fff; transform: skewX(-8deg); letter-spacing: 4px;
+    text-shadow: 0 5px 0 #4d0b0b;
+  }
+  /* ---------- 운영 정보 ---------- */
+  .info {
+    position: absolute; left: 0; right: 0; top: 664px; white-space: nowrap;
+    display: flex; justify-content: center; align-items: center; gap: 18px;
+  }
+  .pill {
+    white-space: nowrap; background: #e8952a; color: #3a1a08; font-weight: 900; font-size: 30px;
+    padding: 4px 22px 6px; border-radius: 30px; line-height: 1.3;
+  }
+  .info .val { font-weight: 900; font-size: 32px; white-space: nowrap; color: #2c1509; letter-spacing: -0.5px; }
+  .info .val small { font-size: 24px; font-weight: 700; vertical-align: 4px; }
+  .info .gap { width: 8px; }
+  /* ---------- 일정 카드 ---------- */
+  .grid {
+    position: absolute; left: 44px; right: 44px; top: 742px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 26px 26px;
+  }
+  .card {
+    background: #fff; border-radius: 16px; overflow: hidden;
+    border: 3px solid #c96a1e; box-shadow: 0 6px 14px rgba(120,60,10,.15);
+    height: 272px; display: flex; flex-direction: column;
+  }
+  .card .head {
+    background: #c96a1e; color: #fff; text-align: center;
+    font-weight: 900; font-size: 30px; height: 54px; line-height: 54px; letter-spacing: -0.5px;
+  }
+  .card .head .day {
+    display: inline-block; background: #fff; color: #c0392b; border-radius: 8px;
+    font-size: 26px; line-height: 36px; height: 36px; padding: 0 8px; margin: 0 6px; vertical-align: 3px;
+  }
+  .card .items {
+    flex: 1; display: flex; align-items: flex-end; justify-content: space-around;
+    padding: 10px 12px 8px;
+  }
+  .item { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .item .ph { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .item img { display: block; max-height: 160px; object-fit: contain; }
+  .item p {
+    margin-top: 6px; font-size: 17px; font-weight: 700; color: #4a2a14;
+    letter-spacing: -0.6px; white-space: nowrap; line-height: 1.2;
+  }
+  /* ---------- 하단 ---------- */
+  .foot {
+    position: absolute; left: 44px; right: 44px; bottom: 26px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .foot .contact { display: flex; align-items: center; gap: 14px; font-weight: 900; font-size: 30px; color: #2c1509; }
+  .foot .contact .pill { font-size: 26px; }
+  .foot .note { font-weight: 700; font-size: 21px; color: #3a2a1e; letter-spacing: -0.5px; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- 해 -->
+  <svg class="sun" viewBox="0 0 200 200" aria-hidden="true">
+    <g fill="#ffcf3a">
+      <g id="ray"><path d="M100 4 L112 34 L88 34 Z"/></g>
+      <use href="#ray" transform="rotate(30 100 100)"/><use href="#ray" transform="rotate(60 100 100)"/>
+      <use href="#ray" transform="rotate(90 100 100)"/><use href="#ray" transform="rotate(120 100 100)"/>
+      <use href="#ray" transform="rotate(150 100 100)"/><use href="#ray" transform="rotate(180 100 100)"/>
+      <use href="#ray" transform="rotate(210 100 100)"/><use href="#ray" transform="rotate(240 100 100)"/>
+      <use href="#ray" transform="rotate(270 100 100)"/><use href="#ray" transform="rotate(300 100 100)"/>
+      <use href="#ray" transform="rotate(330 100 100)"/>
+    </g>
+    <circle cx="100" cy="100" r="60" fill="#ffd94a" stroke="#f3b51e" stroke-width="5"/>
+    <ellipse cx="80" cy="96" rx="6" ry="9" fill="#5a3a1a"/>
+    <ellipse cx="120" cy="96" rx="6" ry="9" fill="#5a3a1a"/>
+    <ellipse cx="68" cy="116" rx="9" ry="6" fill="#ff9e7a" opacity=".8"/>
+    <ellipse cx="132" cy="116" rx="9" ry="6" fill="#ff9e7a" opacity=".8"/>
+    <path d="M86 116 Q100 130 114 116" stroke="#5a3a1a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>
+
+  <div class="tagline">시험기간에도 아침은 <b>놓치지 말자!</b></div>
+
+  <div class="hero">
+    <div class="box-back"></div>
+    <div class="box">
+      <div class="t1">시험필승템</div>
+      <div class="ribbon"><span>YUHAN Meal Box</span></div>
+      <div class="with">with 천원의 아침밥</div>
+      <div class="t2">천원의 밀박스</div>
+    </div>
+  </div>
+
+  <div class="info">
+    <span class="pill">운영기간</span>
+    <span class="val">2026. 10. 12.<small>(월)</small> ~ 15.<small>(목)</small></span>
+    <span class="gap"></span>
+    <span class="pill">행사장소</span>
+    <span class="val">학생회관 1층 로비</span>
+  </div>
+
+  <div class="grid">
+    <!-- 10.12 (월) -->
+    <div class="card">
+      <div class="head">10. 12.<span class="day">월</span>08:30~소진시</div>
+      <div class="items">
+        <div class="item"><div class="ph"><img src="img/mon1v.png" style="height:160px" alt=""></div><p>베이컨참치마요김밥</p></div>
+        <div class="item"><div class="ph"><img src="img/mon2.png" style="height:150px" alt=""></div><p>아사이베리</p></div>
+        <div class="item"><div class="ph"><img src="img/mon3.png" style="height:140px" alt=""></div><p>크림듬뿍슈</p></div>
+      </div>
+    </div>
+    <!-- 10.13 (화) -->
+    <div class="card">
+      <div class="head">10. 13.<span class="day">화</span>08:30~소진시</div>
+      <div class="items">
+        <div class="item"><div class="ph"><img src="img/tue1v.png" style="height:160px" alt=""></div><p>김치볶음밥계란말이</p></div>
+        <div class="item"><div class="ph"><img src="img/tue2.png" style="height:160px" alt=""></div><p>복숭아 아이스티</p></div>
+        <div class="item"><div class="ph"><img src="img/tue3.png" style="height:160px" alt=""></div><p>고소한치즈후랑크</p></div>
+      </div>
+    </div>
+    <!-- 10.14 (수) -->
+    <div class="card">
+      <div class="head">10. 14.<span class="day">수</span>08:30~소진시</div>
+      <div class="items">
+        <div class="item"><div class="ph"><img src="img/wed1v.png" style="height:160px" alt=""></div><p>참치마요햄말이</p></div>
+        <div class="item"><div class="ph"><img src="img/wed2.png" style="height:140px" alt=""></div><p>초코타임</p></div>
+        <div class="item"><div class="ph"><img src="img/wed3.png" style="height:130px" alt=""></div><p>달광도넛</p></div>
+        <div class="item"><div class="ph"><img src="img/wed4.png" style="height:160px" alt=""></div><p>에센뽀득프랑크</p></div>
+      </div>
+    </div>
+    <!-- 10.15 (목) -->
+    <div class="card">
+      <div class="head">10. 15.<span class="day">목</span>08:30~소진시</div>
+      <div class="items">
+        <div class="item"><div class="ph"><img src="img/thu1.png" style="height:126px" alt=""></div><p>순후추돼지국밥</p></div>
+        <div class="item"><div class="ph"><img src="img/thu2.png" style="height:150px" alt=""></div><p>쿨피스 복숭아</p></div>
+        <div class="item"><div class="ph"><img src="img/thu3.png" style="height:100px" alt=""></div><p>요거톡</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="contact"><span class="pill">문의</span>학생복지팀 T. 02-2610-0330</div>
+    <div class="note">* 메뉴구성은 내부사정에 따라 변경 될 수 있습니다.</div>
+  </div>
+</div>
+</body>
+</html>
